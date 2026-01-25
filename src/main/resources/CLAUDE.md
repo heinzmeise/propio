@@ -2,6 +2,10 @@
 
 This file provides guidance when working with code in this repository.
 
+## Project Purpose
+
+**Propio** is a property management application (Immobilienverwaltung) for managing real estate properties. The application is being developed incrementally, feature by feature.
+
 ## Technology Stack
 
 This is a Vaadin application built with:
