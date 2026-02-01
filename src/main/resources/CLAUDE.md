@@ -9,32 +9,34 @@ This file provides guidance when working with code in this repository.
 ## Technology Stack
 
 This is a Vaadin application built with:
-- Java
-- Spring Boot
+- Java 21
+- Spring Boot 4.0
+- Vaadin 25
 - Spring Data JPA with H2 database
-- Maven build system
+- Gradle build system
 
 ## Development Commands
 
 ### Running the Application
 ```bash
-./mvnw                           # Start in development mode (default goal: spring-boot:run)
-./mvnw spring-boot:run           # Explicit development mode
+./gradlew bootRun                # Start in development mode
+./gradlew clean bootRun          # Clean start (recommended if switching from production)
+./gradlew vaadinClean bootRun    # Full clean including Vaadin frontend cache
 ```
 
 The application will be available at http://localhost:8080
 
 ### Building for Production
 ```bash
-./mvnw -Pproduction package      # Build production JAR
-docker build -t my-application:latest .  # Build Docker image
+./gradlew -Pvaadin.productionMode build    # Build production JAR
+docker build -t my-application:latest .    # Build Docker image
 ```
 
 ### Testing
 ```bash
-./mvnw test                      # Run all tests
-./mvnw test -Dtest=TaskServiceTest  # Run a single test class
-./mvnw test -Dtest=TaskServiceTest#tasks_are_stored_in_the_database_with_the_current_timestamp  # Run a single test method
+./gradlew test                                        # Run all tests
+./gradlew test --tests TaskServiceTest                # Run a single test class
+./gradlew test --tests TaskServiceTest.testMethod     # Run a single test method
 ```
 
 ## Architecture
@@ -67,10 +69,12 @@ This project follows a **feature-based package structure** rather than tradition
 ## Adding New Features
 
 When creating a new feature:
-1. Create a new package under `de.propio` (e.g., `de.propio.myfeature`)
-2. Include: Entity, Repository, Service, and UI view classes
-3. Use the `examplefeature` package as a reference
-4. Once your features are complete, **delete the `examplefeature` package entirely**
+1. Make sure the main branch is checked out
+2. create a new Branch with the pattern "feature/" + Name of the feature
+3. Create a new package under `de.propio` (e.g., `de.propio.myfeature`)
+4. Include: Entity, Repository, Service, and UI view classes
+5. Use the `examplefeature` package as a reference
+6. Once your features are complete, **delete the `examplefeature` package entirely**
 
 ## Vaadin-Specific Notes
 
